@@ -2,21 +2,41 @@ package app;
 
 import core.GridParser;
 import algos.BFS;
-import algos.AStar;
+import algos.AStar; // A* Manhattan
 import algos.DFS;
 import algos.Dijkstra;
-import algos.AStar_Euclidiana;
-import algos.GreedyBestFirst_Manhattan;
-import algos.GreedyBestFirst_Euclidiana;
+import algos.AStar_Euclidiana;            // A* Euclidiana
+import algos.GreedyBestFirst_Manhattan;  // GBS Manhattan
+import algos.GreedyBestFirst_Euclidiana; // GBS Euclidiana
 
 import java.io.*;
 import java.nio.file.*;
 
 public class Main {
+
     public static void main(String[] args) throws Exception {
-        String inputPath = args.length > 0 ? args[0] : "inputs/teste_3x3.txt";
-        String origemStr = args.length > 1 ? args[1] : "(0,0)";
-        String destinoStr = args.length > 2 ? args[2] : "(2,2)";
+
+        if (args.length > 0) {
+            // modo "manual": caminho / origem / destino
+            String inputPath = args[0];
+            String origemStr = args.length > 1 ? args[1] : "(0,0)";
+            String destinoStr = args.length > 2 ? args[2] : "(2,2)";
+            runAllAlgorithms(inputPath, origemStr, destinoStr);
+        } else {
+            // modo "automático": roda as 4 matrizes pedidas
+            runAllAlgorithms("inputs/matrix_4x4.txt",    "(0,0)", "(3,3)");
+            runAllAlgorithms("inputs/matrix_16x16.txt",  "(0,0)", "(15,15)");
+            runAllAlgorithms("inputs/matrix_32x32.txt",  "(0,0)", "(31,31)");
+            runAllAlgorithms("inputs/matrix_64x64.txt",  "(0,0)", "(63,63)");
+        }
+    }
+
+    private static void runAllAlgorithms(String inputPath, String origemStr, String destinoStr) throws Exception {
+
+        System.out.println("\n==============================");
+        System.out.println("ARQUIVO: " + inputPath);
+        System.out.println("ORIGEM: " + origemStr + "  DESTINO: " + destinoStr);
+        System.out.println("==============================\n");
 
         GridParser parser = new GridParser(inputPath);
         double[][] graph = parser.getMatrix();
@@ -97,8 +117,7 @@ public class Main {
         System.out.println("NOS EXPANDIDOS: " + aMan.nodesExpanded);
         System.out.printf("TEMPO (ms): %.3f%n", aMan.timeMs);
 
-        Path in2 = Paths.get(inputPath).getFileName();
-        String outName2 = in2.toString() + ".a.manhattan";
+        String outName2 = in1.toString() + ".a.manhattan";
         Path out2 = Paths.get("outputs").resolve(outName2);
         Files.createDirectories(out2.getParent());
         try (BufferedWriter bw = Files.newBufferedWriter(out2)) {
@@ -144,8 +163,7 @@ public class Main {
         System.out.println("NOS EXPANDIDOS: " + dfs.nodesExpanded);
         System.out.printf("TEMPO (ms): %.3f%n", dfs.timeMs);
 
-        Path in3 = Paths.get(inputPath).getFileName();
-        String outName3 = in3.toString() + ".dfs";
+        String outName3 = in1.toString() + ".dfs";
         Path out3 = Paths.get("outputs").resolve(outName3);
         Files.createDirectories(out3.getParent());
         try (BufferedWriter bw = Files.newBufferedWriter(out3)) {
@@ -191,8 +209,7 @@ public class Main {
         System.out.println("NOS EXPANDIDOS: " + dij.nodesExpanded);
         System.out.printf("TEMPO (ms): %.3f%n", dij.timeMs);
 
-        Path in4 = Paths.get(inputPath).getFileName();
-        String outName4 = in4.toString() + ".dijkstra";
+        String outName4 = in1.toString() + ".dijkstra";
         Path out4 = Paths.get("outputs").resolve(outName4);
         Files.createDirectories(out4.getParent());
         try (BufferedWriter bw = Files.newBufferedWriter(out4)) {
@@ -238,8 +255,7 @@ public class Main {
         System.out.println("NOS EXPANDIDOS: " + aEuc.nodesExpanded);
         System.out.printf("TEMPO (ms): %.3f%n", aEuc.timeMs);
 
-        Path in5 = Paths.get(inputPath).getFileName();
-        String outName5 = in5.toString() + ".a.euclidiana";
+        String outName5 = in1.toString() + ".a.euclidiana";
         Path out5 = Paths.get("outputs").resolve(outName5);
         Files.createDirectories(out5.getParent());
         try (BufferedWriter bw = Files.newBufferedWriter(out5)) {
@@ -285,8 +301,7 @@ public class Main {
         System.out.println("NOS EXPANDIDOS: " + gMan.nodesExpanded);
         System.out.printf("TEMPO (ms): %.3f%n", gMan.timeMs);
 
-        Path in6 = Paths.get(inputPath).getFileName();
-        String outName6 = in6.toString() + ".gbs.manhattan";
+        String outName6 = in1.toString() + ".gbs.manhattan";
         Path out6 = Paths.get("outputs").resolve(outName6);
         Files.createDirectories(out6.getParent());
         try (BufferedWriter bw = Files.newBufferedWriter(out6)) {
@@ -332,8 +347,7 @@ public class Main {
         System.out.println("NOS EXPANDIDOS: " + gEuc.nodesExpanded);
         System.out.printf("TEMPO (ms): %.3f%n", gEuc.timeMs);
 
-        Path in7 = Paths.get(inputPath).getFileName();
-        String outName7 = in7.toString() + ".gbs.euclidiana";
+        String outName7 = in1.toString() + ".gbs.euclidiana";
         Path out7 = Paths.get("outputs").resolve(outName7);
         Files.createDirectories(out7.getParent());
         try (BufferedWriter bw = Files.newBufferedWriter(out7)) {
